@@ -81,6 +81,8 @@ public class Clinic
     public PatientPassportWriter Passport { get; }
 
     public SessionEventTracker Tracker { get; }
+    
+    public ReportManager Reports { get; set; }
 
     public Clinic(string name)
     {
@@ -112,6 +114,12 @@ public class Clinic
         Passport = new PatientPassportWriter(this);
 
         Tracker = new SessionEventTracker(this);
+
+        Reports = new ReportManager(
+        Appointments,
+        Doctors,
+        Patients
+);
 
         SubscribeEvents();
     }
