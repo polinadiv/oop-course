@@ -1493,21 +1493,24 @@ internal class Program
 
                 case "3":
                     {
-                        Console.Write(
-                            "Мінімальна кількість візитів: ");
+                        Console.Write("Мінімальна кількість візитів: ");
+                        int n;
+                        
+                        while (!int.TryParse(Console.ReadLine(), out n) || n < 0)
 
-                        int n =
-                            int.Parse(Console.ReadLine());
-
+                        {
+                            Console.Write("Некоректне число. Спробуйте ще раз: ");
+                        }
+                        
                         foreach (var patient in
-                            clinic.Reports
-                                .GetPatientsWithMultipleVisits(n))
+
+                        clinic.Reports.GetPatientsWithMultipleVisits(n))
+
                         {
                             Console.WriteLine(patient);
                         }
-
                         break;
-                    }
+                        }
 
                 case "4":
                     {
