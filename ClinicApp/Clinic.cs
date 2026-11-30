@@ -84,6 +84,8 @@ public class Clinic
     
     public ReportManager Reports { get; set; }
 
+    public AppointmentPipeline Pipeline { get; }
+
     public Clinic(string name)
     {
         Name = name;
@@ -120,6 +122,8 @@ public class Clinic
         Doctors,
         Patients
 );
+
+        Pipeline = new AppointmentPipeline();
 
         SubscribeEvents();
     }
